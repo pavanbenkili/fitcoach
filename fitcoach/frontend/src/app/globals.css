@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens. Colors are "R G B" triplets so Tailwind can add opacity (bg-primary/40).
+  Nothing is pure white or pure black: softer contrast is easier on the eyes for long sessions.
+*/
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: 237 241 242; /* mist */
+  --surface: 247 249 249;
+  --soft: 227 233 235;
+  --line: 211 220 223;
+  --ink: 29 43 51; /* slate */
+  --muted: 91 109 117;
+  --primary: 47 111 126; /* lagoon */
+  --primary-soft: 214 232 236;
+  --on-primary: 247 249 249;
+  --accent: 201 130 47; /* amber: only for time (rest timer, active set) */
+  --accent-soft: 248 232 211;
+  --success: 63 143 102;
+  --success-soft: 214 236 224;
+  --danger: 184 87 79;
+  --danger-soft: 245 221 218;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 18 25 29;
+  --surface: 25 34 39;
+  --soft: 33 44 50;
+  --line: 43 57 64;
+  --ink: 228 236 239;
+  --muted: 143 162 170;
+  --primary: 109 184 200;
+  --primary-soft: 28 58 66;
+  --on-primary: 14 22 26;
+  --accent: 227 161 95;
+  --accent-soft: 58 44 30;
+  --success: 99 190 140;
+  --success-soft: 28 58 44;
+  --danger: 232 125 115;
+  --danger-soft: 62 33 31;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--bg));
+    -webkit-text-size-adjust: 100%;
+    transition: background-color 0.3s ease;
+  }
+  body {
+    @apply bg-bg font-sans text-base leading-relaxed text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgb(var(--primary) / 0.28);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .flow-in {
+    /* Opacity only — never transform, or fixed dialogs get trapped mid-page. */
+    animation: rise 0.28s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
